@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap de Misión — Misericordia</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: #fff;
+    color: #111;
+    padding: 48px 32px 80px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header { margin-bottom: 48px; }
+  .header-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: #888; margin-bottom: 10px;
+  }
+  .header-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px; font-weight: 800;
+    color: #111; line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+  .header-title span {
+    background: #F5C800;
+    padding: 0 6px;
+    border-radius: 3px;
+  }
+  .header-sub {
+    font-size: 14px; color: #666; margin-top: 10px; font-weight: 400; line-height: 1.6;
+  }
+  .header-divider {
+    width: 48px; height: 3px; background: #F5C800; border-radius: 2px; margin-top: 20px;
+  }
+
+  /* Timeline */
+  .phases { display: flex; flex-direction: column; }
+
+  .phase-block { display: flex; gap: 0; align-items: stretch; }
+
+  .phase-label-col {
+    width: 160px; flex-shrink: 0;
+    display: flex; align-items: flex-start;
+    padding-top: 22px;
+  }
+  .phase-label-inner {
+    text-align: right; padding-right: 16px; padding-top: 0;
+  }
+  .phase-label-date {
+    font-size: 13px; font-weight: 800; color: #111; display: block; letter-spacing: -.01em;
+  }
+  .phase-label-name {
+    font-size: 10px; font-weight: 600; color: #999;
+    text-transform: uppercase; letter-spacing: .06em; display: block; margin-top: 2px;
+  }
+
+  .phase-connector {
+    width: 32px; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; position: relative;
+  }
+  .phase-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2.5px solid #111; background: #F5C800;
+    flex-shrink: 0; margin-top: 22px; z-index: 2; position: relative;
+  }
+  .phase-line {
+    position: absolute; top: 38px; bottom: 0;
+    width: 2px; left: 50%; transform: translateX(-50%);
+    background: #E8E8E8; z-index: 1;
+  }
+  .phase-line-above {
+    position: absolute; top: 0; height: 22px;
+    width: 2px; left: 50%; transform: translateX(-50%);
+    background: #E8E8E8; z-index: 1;
+  }
+
+  .phase-content { flex: 1; padding: 14px 0 32px 14px; }
+
+  .phase-section-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: #bbb; margin-bottom: 12px;
+  }
+
+  .hitos-grid { display: flex; flex-direction: column; gap: 7px; }
+
+  .hito {
+    border: 1px solid #EBEBEB;
+    border-radius: 10px;
+    background: #fff;
+    padding: 11px 14px;
+    display: flex; align-items: flex-start; gap: 12px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+    user-select: none;
+  }
+  .hito:hover { background: #FFFBEA; border-color: #F5C800; }
+  .hito.open { border-color: #F5C800; background: #FFFBEA; }
+
+  .hito-icon {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: #F5C800;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 15px; margin-top: 1px;
+  }
+
+  .hito-body { flex: 1; min-width: 0; }
+
+  .hito-title {
+    font-size: 13px; font-weight: 700; color: #111; line-height: 1.4;
+  }
+  .hito-desc {
+    font-size: 12px; color: #555; line-height: 1.7;
+    display: none;
+    border-top: 1px solid #F0E080;
+    padding-top: 9px; margin-top: 9px;
+    font-weight: 400;
+  }
+  .hito.open .hito-desc { display: block; }
+
+  .toggle-icon {
+    font-size: 18px; color: #ccc; flex-shrink: 0;
+    line-height: 1; margin-top: 4px;
+    transition: transform .2s, color .15s;
+    font-weight: 400;
+  }
+  .hito.open .toggle-icon { transform: rotate(90deg); color: #111; }
+
+  /* Footer */
+  .footer {
+    margin-top: 56px; padding-top: 20px;
+    border-top: 1px solid #EBEBEB;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .footer-dot { width: 10px; height: 10px; border-radius: 50%; background: #F5C800; flex-shrink: 0; }
+  .footer-text { font-size: 11px; color: #aaa; font-weight: 500; }
+
+  /* Expand hint */
+  .expand-hint {
+    font-size: 11px; color: #bbb; margin-bottom: 20px; display: flex; align-items: center; gap: 6px;
+  }
+  .expand-hint svg { opacity: .5; }
+
+  @media print {
+    body { padding: 24px; }
+    .hito-desc { display: block !important; border-top: 1px solid #eee; padding-top: 6px; margin-top: 6px; }
+    .toggle-icon { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 24px 16px 60px; }
+    .phase-label-col { width: 90px; }
+    .phase-label-date { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Misericordia · Misión</div>
+  <h1 class="header-title">Roadmap de <span>misión</span></h1>
+  <p class="header-sub">Hitos para el matrimonio encargado de abrir un nuevo lugar de misión.</p>
+  <div class="header-divider"></div>
+</div>
+
+<p class="expand-hint">
+  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.5" stroke="#111" stroke-width="1.2"/><path d="M5 6.5l1.5 1.5L9 5" stroke="#111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  Haz clic en cada hito para ver el detalle
+</p>
+
+<div class="phases" id="phases"></div>
+
+<div class="footer">
+  <div class="footer-dot"></div>
+  <div class="footer-text">misericordia.fr · Documento interno de formación</div>
+</div>
+
+<script>
+const phases = [
+  {
+    label: 'Meses 1–3',
+    sub: 'Instalación y primeros pasos',
+    hitos: [
+      { icon:'🏠', title:'Instalación logística familiar',
+        desc:'Encontrar vivienda, colegio o jardín para los niños, apertura de cuenta bancaria, DNI, seguros de salud y demás trámites administrativos del país o ciudad de llegada.' },
+      { icon:'🕯', title:'Vida de oración diaria desde el día 1',
+        desc:'Laudes, una hora de adoración, coronilla, misa diaria, rosario y completas. La vida de oración es la fuente y no espera a que todo esté organizado.' },
+      { icon:'⛪', title:'Primer contacto con la red eclesial',
+        desc:'Establecer relaciones con la parroquia local, el sacerdote y la diócesis. Presentarse a la junta de vecinos y autoridades del barrio.' },
+      { icon:'🚶', title:'Inicio de visitas a vecinos',
+        desc:'La visita puerta a puerta es la tarea esencial del matrimonio encargado en esta etapa. Escuchar, conocer, generar confianza y tejer la primera red de relaciones.' },
+      { icon:'🔍', title:'Inicio del diagnóstico misionero del barrio',
+        desc:'Siguiendo la metodología pre-establecida de Misericordia, comenzar a observar, registrar y analizar la realidad social y espiritual del territorio.' },
+      { icon:'🎵', title:'Adoración cantada de los viernes',
+        desc:'El primer proyecto comunitario que se lanza apenas es posible: la adoración cantada del viernes en la noche. Puerta de entrada para vecinos y futura comunidad.' },
+      { icon:'🍞', title:'Curso de ministros de comunión',
+        desc:'Los encargados de misión realizan el curso para ser ministros de comunión en la diócesis de llegada.' },
+    ]
+  },
+  {
+    label: 'Meses 3–6',
+    sub: 'Arraigo y diagnóstico',
+    hitos: [
+      { icon:'🚶', title:'Intensificación de visitas y redes',
+        desc:'Con los temas logísticos resueltos, el foco pleno se pone en las visitas a vecinos, la relación con la parroquia y el tejido de redes de confianza en el barrio.' },
+      { icon:'📋', title:'Avance del diagnóstico misionero',
+        desc:'Continuar el diagnóstico del barrio con la metodología de Misericordia, afinando el mapa de necesidades, actores y oportunidades de misión.' },
+      { icon:'📿', title:'Rosario Misionero',
+        desc:'Primera iniciativa sencilla de evangelización en el barrio, accesible a vecinos y lista para comenzar antes de tener el equipo completo.' },
+      { icon:'🏡', title:'Preparativos para los misioneros solteros',
+        desc:'Búsqueda de alojamiento, organización del horario semanal y calendario anual. Distribución de tareas pensando en la llegada del equipo a los 6 meses.' },
+    ]
+  },
+  {
+    label: 'Mes 6',
+    sub: 'Llegada del equipo misionero',
+    hitos: [
+      { icon:'🤝', title:'Llegada de los misioneros solteros',
+        desc:'La misión toma más fuerza. El matrimonio encargado inicia las charlas de formación al equipo y el acompañamiento mensual personal.' },
+      { icon:'👧', title:'Amiguitos de Jesús toma protagonismo',
+        desc:'El programa cobra más importancia como puerta de entrada de muchas familias del barrio a Misericordia. Es una prioridad para esta etapa.' },
+      { icon:'🕊', title:'Primer Cenáculo',
+        desc:'Se inicia el primer Cenáculo con los misioneros y, si es posible, con algunos vecinos ya más comprometidos.' },
+      { icon:'🎯', title:'Elección del primer proyecto social',
+        desc:'Se prioriza qué proyecto comenzará primero: idealmente el Centro Educativo. Según el lugar: taller de abuelitos, miércoles de la fe, taller de mujeres/madres, carrito de café, stand en la feria.' },
+      { icon:'✝️', title:'Primer proyecto de evangelización',
+        desc:'Catequesis de niños, catequesis de adultos, taller de Biblia u otro proyecto de evangelización explícita.' },
+      { icon:'🎓', title:'Búsqueda de voluntarios',
+        desc:'Mediante relaciones con universidades, colegios, parroquias y comunidades de expatriados. Los voluntarios son el músculo de los proyectos.' },
+      { icon:'📒', title:'Contabilidad ordenada de la misión',
+        desc:'Llevar un registro claro y ordenado de los gastos: talleres, fiestas litúrgicas especiales, materiales, entre otros.' },
+      { icon:'🎄', title:'Primeras fiestas litúrgicas al modo Misericordia',
+        desc:'Semana Santa, Fiesta de la Divina Misericordia, Santilandia, Navidad. En menor escala pero con el sello propio del carisma.' },
+    ]
+  },
+  {
+    label: 'Año 1–2',
+    sub: 'Consolidación y expansión',
+    hitos: [
+      { icon:'🔍', title:'Cierre del diagnóstico misionero',
+        desc:'Con la experiencia acumulada y el equipo completo, se afina y cierra el diagnóstico del barrio. Es la brújula de la misión para los años siguientes.' },
+      { icon:'🏗', title:'Búsqueda de espacio para el Centro Misericordia',
+        desc:'Iniciar las gestiones para encontrar un lugar, terreno o edificio que pueda albergar un futuro Centro Misericordia en el barrio.' },
+      { icon:'💼', title:'Impulsar el CEM y contratar profesional',
+        desc:'El Centro Educativo Misericordia requiere un profesional para su gestión. Es una prioridad para dar sostenibilidad al proyecto educativo.' },
+      { icon:'🕊', title:'Segundo Cenáculo',
+        desc:'Abrir un nuevo Cenáculo con vecinos y voluntarios más consolidados en su relación con Misericordia.' },
+      { icon:'🌱', title:'Nuevo proyecto o taller',
+        desc:'Expandir la propuesta con un nuevo proyecto social o de evangelización según las necesidades del diagnóstico y los recursos disponibles.' },
+      { icon:'🤲', title:'Captación de voluntarios y donantes',
+        desc:'Fortalecer la red de apoyo externo. Ampliar donantes y voluntarios para financiar y sostener los proyectos en crecimiento.' },
+      { icon:'🔄', title:'Recambio de misioneros (18 meses)',
+        desc:'Alrededor del año y medio se produce el recambio natural del equipo. Es el momento de evaluar si se necesitan más misioneros para la siguiente etapa.' },
+    ]
+  },
+];
+
+const container = document.getElementById('phases');
+
+phases.forEach((ph, pi) => {
+  const block = document.createElement('div');
+  block.className = 'phase-block';
+
+  // Label column
+  const labelCol = document.createElement('div');
+  labelCol.className = 'phase-label-col';
+  labelCol.innerHTML = `<div class="phase-label-inner">
+    <span class="phase-label-date">${ph.label}</span>
+    <span class="phase-label-name">${ph.sub}</span>
+  </div>`;
+
+  // Connector column
+  const connCol = document.createElement('div');
+  connCol.className = 'phase-connector';
+  if (pi > 0) {
+    const above = document.createElement('div');
+    above.className = 'phase-line-above';
+    connCol.appendChild(above);
+  }
+  const dot = document.createElement('div');
+  dot.className = 'phase-dot';
+  connCol.appendChild(dot);
+  if (pi < phases.length - 1) {
+    const line = document.createElement('div');
+    line.className = 'phase-line';
+    connCol.appendChild(line);
+  }
+
+  // Content
+  const content = document.createElement('div');
+  content.className = 'phase-content';
+
+  const grid = document.createElement('div');
+  grid.className = 'hitos-grid';
+
+  ph.hitos.forEach(h => {
+    const hito = document.createElement('div');
+    hito.className = 'hito';
+    hito.innerHTML = `
+      <div class="hito-icon">${h.icon}</div>
+      <div class="hito-body">
+        <div class="hito-title">${h.title}</div>
+        <div class="hito-desc">${h.desc}</div>
+      </div>
+      <div class="toggle-icon">›</div>
+    `;
+    hito.addEventListener('click', () => hito.classList.toggle('open'));
+    grid.appendChild(hito);
+  });
+
+  content.appendChild(grid);
+  block.appendChild(labelCol);
+  block.appendChild(connCol);
+  block.appendChild(content);
+  container.appendChild(block);
+});
+</script>
+</body>
+</html>
